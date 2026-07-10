@@ -7,21 +7,20 @@
 ---
 
 ## 📂 ساختار پروژه
-```text
-Project-1-predictive/
+
+/Project-1-predictive
 ├── model/
-│   ├── predictive_maintenance_model.pkl  # مدل آموزش‌دیده جنگل تصادفی
-│   └── scaler.pkl                        # اسکیلر MinMaxScaler ذخیره شده
+│   ├── predictive_maintenance_model.pkl   # مدل آموزش‌دیده جنگل تصادفی
+│   └── scaler.pkl                         # اسکیلر ذخیره شده MinMaxScaler
 ├── src/
 │   ├── __init__.py
-│   ├── preprocess.py                     # مهندسی ویژگی‌ها و پیش‌پردازش داده‌ها
-│   └── predict.py                        # کلاس استنتاج و پیش‌بینی روی داده‌های جدید
-├── ai4i2020.csv                          # مجموعه داده خام سنسورها
-├── train.py                              # اسکریپت آموزش مدل و ذخیره فایل‌های pkl
-├── test_inference.py                     # تست استنتاج مدل با یک داده فرضی
-└── requirements.txt                      # کتابخانه‌های مورد نیاز پروژه
+│   ├── preprocess.py                      # مهندسی ویژگی‌ها و پیش‌پردازش داده‌ها
+│   └── predict.py                         # کلاس استنتاج و پیش‌بینی روی داده‌های جدید
+├── ai4i2020.csv                           # مجموعه داده خام سنسورها
+├── train.py                               # اسکریپت آموزش مدل و ذخیره فایل‌های pkl
+├── test_inference.py                      # تست استنتاج مدل با یک داده فرضی
+└── requirements.txt                       # کتابخانه‌های مورد نیاز پروژه
 
----
 
 ## 🧠 مهندسی ویژگی‌ها (Feature Engineering)
 
@@ -38,7 +37,7 @@ $$\text{Temperature difference} = \text{Process temperature [K]} - \text{Air tem
 
 ۴. **دمای نسبی بر اساس توان ($Temperature\ power$):**
 $$\text{Temperature power} = \frac{\text{Temperature difference}}{\text{Power} + 10^{-5}}$$
-*(مقدار $10^{-5}$ برای جلوگیری از خطای تقسیم بر صفر اضافه شده است).*
+
 
 ---
 
@@ -46,17 +45,17 @@ $$\text{Temperature power} = \frac{\text{Temperature difference}}{\text{Power} +
 
 ### ۱. نصب وابستگی‌ها
 ابتدا کتابخانه‌های مورد نیاز را با دستور زیر نصب کنید:
-bash
+
 pip install -r requirements.txt
 
 ### ۲. آموزش مدل (Training)
 برای پردازش داده‌ها، بالانس کردن کلاس‌ها با SMOTE، آموزش مدل Random Forest و ذخیره فایل‌های مدل، دستور زیر را اجرا کنید:
-bash
+
 python train.py
 
 ### ۳. تست استنتاج مدل (Inference)
 برای تست عملکرد مدل روی داده‌های خام یک سنسور فرضی به صورت Real-time:
-bash
+
 python test_inference.py
 
 ---
@@ -71,39 +70,6 @@ python test_inference.py
 
 *(نکته: کلاس RNF یا خرابی‌های تصادفی به دلیل عدم وابستگی فیزیکی به سنسورها از فرآیند آموزش حذف شده است).*
 
-</div>
+</div> 
 
-
----
-
-### 💡 نسخه انگلیسی برای گیت‌هاب (GitHub README)
-اگر قصد دارید پروژه را روی گیت‌هاب آپلود کنید، پیشنهاد می‌کنم برای رزومه خود از یک README انگلیسی استفاده کنید. در صورت تمایل می‌توانید محتوای زیر را در `README.md` گیت‌هاب قرار دهید:
-
-```markdown
-# 🛠️ Predictive Maintenance Multiclass Classification Project
-
-This project delivers a production-ready **Multiclass Classification** pipeline to predict and diagnose machinery failures based on real-time sensor telemetry. 
-
-## 📂 Project Structure
-* `src/preprocess.py`: Handles feature engineering & standard formatting.
-* `src/predict.py`: The `FailurePredictor` class used for production inference.
-* `train.py`: Data pipeline that balances classes using SMOTE, trains a Random Forest Classifier, and exports serialized models.
-* `test_inference.py`: Simulates real-time telemetry inputs to verify the model.
-
-## 🧠 Engineered Features
-To enhance model sensitivity, the following thermodynamic and mechanical features were created:
-* **Power ($Power$):**
-$$\text{Power} = \text{Rotational speed [rpm]} \times \text{Torque [Nm]}$$
-* **Power Wear ($Power\ wear$):**
-$$\text{Power wear} = \text{Power} \times \text{Tool wear [min]}$$
-* **Temperature Difference ($\Delta T$):**
-$$\Delta T = \text{Process temperature [K]} - \text{Air temperature [K]}$$
-* **Temperature Power Ratio ($Ratio$):**
-$$\text{Ratio} = \frac{\Delta T}{\text{Power} + 10^{-5}}$$
-
-## 🚀 Getting Started
-
-1. **Install requirements:**
-```bash
-   pip install -r requirements.txt
    
